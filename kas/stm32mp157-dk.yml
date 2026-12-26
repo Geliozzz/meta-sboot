@@ -2,28 +2,24 @@ header:
   version: 14
 
 machine: stm32mp1
-distro: openstlinux-weston
-target: st-image-weston
+distro: nodistro
+target: core-image-minimal
 
 repos:
-  # Match ST's OpenSTLinux 6.2.1 oe-manifest revisions.
   bitbake:
     url: https://github.com/openembedded/bitbake.git
-    branch: "2.8"
-    commit: b2404004135b669f8258c85c7b5aed4570a805c7
+    branch: "2.18"
     layers: {}
 
   openembedded-core:
     url: https://github.com/openembedded/openembedded-core.git
-    branch: scarthgap
-    commit: 52380df998b3a8fe6a091f8547434a3231320a8e
+    branch: wrynose
     layers:
       meta:
 
   meta-openembedded:
     url: https://github.com/openembedded/meta-openembedded.git
-    branch: scarthgap
-    commit: 5124ac4a658899158f4a7a2ddf1d2ca931ec7d0e
+    branch: wrynose
     layers:
       meta-oe:
       meta-python:
@@ -34,13 +30,7 @@ repos:
 
   meta-st-stm32mp:
     url: https://github.com/STMicroelectronics/meta-st-stm32mp.git
-    branch: scarthgap
-    commit: 49046b2a0ad4dc29117025c94838b9befff86f23
-
-  meta-st-openstlinux:
-    url: https://github.com/STMicroelectronics/meta-st-openstlinux.git
-    branch: scarthgap
-    commit: b0316f706bcf34e8449d43aba3c630030f2cc366
+    branch: wrynose
 
 local_conf_header:
   eula: |

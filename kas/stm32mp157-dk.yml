@@ -1,6 +1,11 @@
 header:
   version: 14
 
+env:
+  SBOOT_KEY_DIR: null
+  SBOOT_KEY_PASS: null
+  SBOOT_SIGN_TOOL: null
+
 machine: stm32mp1
 distro: nodistro
 target: core-image-minimal
@@ -33,6 +38,29 @@ repos:
     branch: wrynose
 
 local_conf_header:
+  sign: |
+    SIGN_ENABLE = "1"
+    SIGN_TOOL = "${@d.getVar('SBOOT_SIGN_TOOL') or ''}"
+
+    SIGN_KEY = "${@(d.getVar('SBOOT_KEY_DIR') or bb.fatal('SBOOT_KEY_DIR is not set')) + '/privateKey.pem'}"
+    SIGN_KEY_PUB = "${@(d.getVar('SBOOT_KEY_DIR') or bb.fatal('SBOOT_KEY_DIR is not set')) + '/publicKey.pem'}"
+    SIGN_KEY_PASS = "${@d.getVar('SBOOT_KEY_PASS') or ''}"
+    SIGN_KEY_PASS_FOR_SPECIFIC_KEY = "${SIGN_KEY_PASS}"
+
+    SIGN_KEY_M = "unused-on-mp1"
+    SIGN_KEY_PUB_M = "unused-on-mp1"
+    SIGN_KEY_PASS_M = "unused"
+    SIGN_KEY_PASS_M_FOR_SPECIFIC_KEY = "unused"
+  
+  sign-no-mp13: |
+    STM32MP_SOC_NAME:remove = "stm32mp13"
+    STM32MP_DT_FILES_SDCARD:remove = "stm32mp135f-dk"
+    EXTERNAL_DEVICETREE_SDCARD:stm32mp1 = ""
+    UBOOT_CONFIG:remove = "default_stm32mp13 programmer_stm32mp13 fastboot-sdcard_stm32mp13 fastboot-emmc_stm32mp13"
   eula: |
     ACCEPT_EULA_stm32mp1 = "1"
+  dev-login: |
+    EXTRA_IMAGE_FEATURES += "empty-root-password allow-empty-password allow-root-login"
+  hashserve: |
+    BB_HASHSERVE_DB_DIR = "${SSTATE_DIR}"
 
